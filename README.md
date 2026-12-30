@@ -13,11 +13,6 @@
 | 效果 | fake cred `uid=0` + 全 caps；装载 KernelSU LKM（`kernelsu-332.ko`）→ `/system/bin/su` |
 | 状态 | **已实机验证**（2026-12-30，Xiaomi 13 / OS2.0.215.0 / KernelSU：`ksu: done uid=0`、`kernelsu ... Live`、insmod rc=0） |
 
-> 漏洞仍在：CVE-2026-99235 上游修复在 5.15.224，本机 5.15.167 未修。BTF 里
-> `field_var_hist` 仍是未修布局 `{hist_data, cmd}` 16 字节；关键偏移与 5.15.197 移植版一致
-> （`hist_trigger_data` 0x7e8、`task_struct.real_cred/cred` 0x790/0x798、`cred` 0xb0、
-> `tracepoint.funcs` 0x40 等）。详见 `USAGE_zh.md` / `USAGE_en.md`。
-
 ## 用法（Windows）
 
 1. 手机开「开发者选项 → USB 调试」，USB 连电脑并授权。

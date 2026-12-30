@@ -58,16 +58,7 @@ after a reboot, simply run `xiaomi13_root.bat` again.
 - Config (extracted from IKCONFIG): `CONFIG_HIST_TRIGGERS=y`, `CONFIG_KALLSYMS_ALL=y`,
   `CONFIG_DEBUG_INFO_BTF=y`, `CONFIG_SECURITY_SELINUX_DEVELOP=y`,
   `CONFIG_MODULE_SIG_FORCE` **not set**, `CONFIG_USER_NS` not set (not needed)
-- **CVE-2026-99235 is present**: upstream fix is in 5.15.224, this kernel is 5.15.167;
-  BTF still shows the old `struct field_var_hist { hist_data@0x0; cmd@0x8; }` (16 bytes)
-- Struct offsets (BTF, identical to the 5.15.197 port):
-  - `hist_trigger_data` 0x7e8, `event_file` +0xe0, `field_var_hists` +0x3d8, `n_field_var_hists` +0x5d8
-  - `task_struct`: `real_cred` +0x790, `cred` +0x798 (size 0x1200)
-  - `cred` 0xb0: uid +0x4, security +0x78, cap_* 0x80/0x88/0x90/0x98
-  - `trace_event_file` 0x58: event_call +0x10, triggers +0x38, flags +0x48, sm_ref/tm_ref +0x50/+0x54
-  - `trace_event_call` 0x90: event +0x20, class +0x10, data +0x68, flags +0x70
-  - `tracepoint` 0x48: key +0x8, static_call_key +0x18, iterator +0x28, funcs +0x40
-  - `selinux_state.enforcing` is the first byte
+- Exploit: **CVE-2026-99235**
 - 158,262 kallsyms symbols; `bootsym` generated the profile (8 syms / 14 anchors / 6 L2 / 286 imports)
 
 ## 5. Files and md5

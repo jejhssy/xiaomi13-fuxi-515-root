@@ -54,16 +54,6 @@ device.txt 里重点看：
 - 配置（IKCONFIG 解出）：`CONFIG_HIST_TRIGGERS=y`、`CONFIG_KALLSYMS_ALL=y`、
   `CONFIG_DEBUG_INFO_BTF=y`、`CONFIG_SECURITY_SELINUX_DEVELOP=y`、
   `CONFIG_MODULE_SIG_FORCE` **未开**、`CONFIG_USER_NS` 未开（本方案不需要）
-- **CVE-2026-99235 仍在**：修复在 5.15.224，本机 5.15.167 未修；BTF 里
-  `struct field_var_hist` 还是旧布局 `{hist_data@0x0, cmd@0x8}`（16 字节）
-- 关键结构体偏移（BTF 实测，与 5.15.197 移植版一致）：
-  - `hist_trigger_data` 0x7e8、`event_file` +0xe0、`field_var_hists` +0x3d8、`n_field_var_hists` +0x5d8
-  - `task_struct`：`real_cred` +0x790、`cred` +0x798（`task_struct` 大小 0x1200）
-  - `cred` 0xb0：uid +0x4、security +0x78、cap_* 0x80/0x88/0x90/0x98
-  - `trace_event_file` 0x58：event_call +0x10、triggers +0x38、flags +0x48、sm_ref/tm_ref +0x50/+0x54
-  - `trace_event_call` 0x90：event +0x20、class +0x10、data +0x68、flags +0x70
-  - `tracepoint` 0x48：key +0x8、static_call_key +0x18、iterator +0x28、funcs +0x40
-  - `selinux_state.enforcing` 在结构体首字节
 - 内核 kallsyms 158,262 个符号，`bootsym` 正常生成 profile（8 符号 / 14 锚点 / 6 L2 / 286 导入符号全齐）
 
 ## 五、文件与 md5
