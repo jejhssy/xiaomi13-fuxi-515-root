@@ -1,0 +1,4 @@
+*.log
+xiaomi13_diag/
+xiaomi13.runtime
+__pycache__/
